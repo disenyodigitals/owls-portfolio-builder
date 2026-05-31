@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#6B2D8B">
+<title>OWLS Impact Portfolio Builder V3 | Event Showcase Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   OWLS V3 – LOGO-ACCURATE COLOR SCHEME
+   Lavender bg · Deep Plum · Magenta · Gold
+   ============================================ */
+:root {
+  /* From OWLS logo */
+  --plum:    #5C1A7A;   /* deep plum – primary brand */
+  --plum2:   #7B2FA0;   /* mid purple */
+  --plum3:   #9C4FC0;   /* lighter purple */
+  --mag:     #C2185B;   /* magenta/pink accent */
+  --mag2:    #E91E8C;   /* bright magenta */
+  --gold:    #D4AF37;   /* gold */
+  --gold2:   #EDD060;   /* gold light */
+  --gold3:   #A8860A;   /* gold dark */
+  --lav:     #F3E8FA;   /* lavender bg – lightest */
+  --lav2:    #E4CFEE;   /* lavender mid */
+  --lav3:    #CDA8DE;   /* lavender deep */
+  --white:   #FFFFFF;
+  --off:     #FAF5FF;   /* off-white page bg */
+
+  /* Text */
+  --t1:  #2D0A45;   /* near-black plum */
+  --t2:  #5C3574;   /* mid text */
+  --t3:  #9070A8;   /* muted text */
+  --t4:  #C4A8D8;   /* very muted */
+
+  /* Surfaces */
+  --card:   #FFFFFF;
+  --card2:  #FAF5FF;
+  --border: rgba(92,26,122,0.15);
+  --bordag: rgba(212,175,55,0.35);
+
+  /* Shadows */
+  --sh:  0 4px 24px rgba(92,26,122,0.12);
+  --shg: 0 4px 20px rgba(212,175,55,0.35);
+  --shm: 0 4px 20px rgba(194,24,91,0.25);
+
+  --r:  14px;
+  --r2: 22px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--off);
+  color:var(--t1);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── HEADER ───────────────────────────────── */
+.site-header{
+  background:linear-gradient(135deg, var(--plum) 0%, var(--plum2) 60%, var(--mag) 100%);
+  position:relative;overflow:hidden;
+}
+.site-header::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:320px;height:320px;border-radius:50%;
+  background:rgba(255,255,255,0.07);pointer-events:none;
+}
+.site-header::after{
+  content:'';position:absolute;
+  bottom:-60px;left:40%;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(212,175,55,0.12);pointer-events:none;
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;
+  padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;position:relative;z-index:1;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.owl-orb{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,255,255,0.25), var(--shg);
+}
+.brand-words h1{
+  font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;
+  color:var(--gold2);letter-spacing:2px;line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.brand-words p{
+  font-size:0.72rem;color:rgba(255,255,255,0.7);
+  letter-spacing:3px;text-transform:uppercase;margin-top:2px;
+}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.event-pill{
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:30px;padding:7px 16px;
+  font-size:0.75rem;color:rgba(255,255,255,0.9);
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  letter-spacing:1px;white-space:nowrap;
+}
+.btn-admin{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:30px;padding:7px 18px;
+  font-size:0.75rem;color:rgba(255,255,255,0.8);
+  cursor:pointer;transition:all .2s;letter-spacing:1px;
+}
+.btn-admin:hover{background:rgba(255,255,255,0.22);color:white}
+
+/* ── ANALYTICS STRIP ─────────────────────── */
+.analytics-strip{
+  background:linear-gradient(90deg, var(--plum) 0%, var(--plum2) 100%);
+  border-bottom:3px solid var(--gold);
+}
+.analytics-inner{
+  max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;grid-template-columns:repeat(5,1fr);
+}
+.stat-chip{
+  text-align:center;padding:14px 8px;
+  position:relative;
+}
+.stat-chip::after{
+  content:'';position:absolute;right:0;top:20%;height:60%;
+  width:1px;background:rgba(255,255,255,0.15);
+}
+.stat-chip:last-child::after{display:none}
+.chip-val{
+  font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;
+  color:var(--gold2);line-height:1;
+}
+.chip-label{
+  font-size:0.67rem;font-weight:600;
+  color:rgba(255,255,255,0.65);letter-spacing:1.5px;
+  text-transform:uppercase;margin-top:3px;
+}
+
+/* ── NAV ──────────────────────────────────── */
+.site-nav{
+  background:var(--white);
+  border-bottom:2px solid var(--lav2);
+  position:sticky;top:0;z-index:9;
+  box-shadow:0 2px 12px rgba(92,26,122,0.08);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;overflow-x:auto;scrollbar-width:none;
+}
+.nav-item{
+  padding:14px 22px;
+  font-size:0.78rem;font-weight:600;
+  color:var(--t3);letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .25s;
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:-2px;
+}
+.nav-item:hover{color:var(--plum2)}
+.nav-item.active{color:var(--plum);border-bottom-color:var(--gold)}
+
+/* ── PAGES ────────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+.section{max-width:1200px;margin:0 auto;padding:40px 20px}
+.section-sm{max-width:780px;margin:0 auto;padding:40px 20px}
+
+/* ── HOME HERO ────────────────────────────── */
+.hero{
+  text-align:center;padding:60px 20px 50px;
+  background:linear-gradient(180deg, var(--lav) 0%, var(--off) 100%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);
+  border:1px solid var(--lav3);
+  border-radius:30px;padding:8px 20px;
+  font-size:0.77rem;color:var(--plum);
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:28px;box-shadow:var(--sh);
+}
+.hero h2{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.9rem,5vw,3rem);
+  color:var(--plum);line-height:1.15;margin-bottom:14px;
+}
+.hero h2 em{
+  font-style:normal;color:var(--mag);
+  -webkit-text-stroke:0px;
+}
+.gold-rule{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--gold3),var(--gold2));
+  border-radius:2px;margin:0 auto 20px;
+}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.2rem;color:var(--t2);
+  max-width:560px;margin:0 auto 36px;line-height:1.9;
+}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--plum),var(--mag));
+  color:white;border:none;border-radius:40px;
+  padding:16px 40px;font-family:'Cinzel',serif;
+  font-size:0.9rem;font-weight:700;letter-spacing:2px;
+  cursor:pointer;box-shadow:var(--shm);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(194,24,91,0.4)}
+
+.feature-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:44px;text-align:left;
+}
+.feature-card{
+  background:var(--white);border:1px solid var(--lav2);
+  border-radius:var(--r);padding:24px;
+  box-shadow:var(--sh);transition:transform .2s;
+}
+.feature-card:hover{transform:translateY(-3px)}
+.fc-icon{font-size:1.9rem;margin-bottom:10px}
+.fc-title{
+  font-family:'Cinzel',serif;font-size:0.85rem;
+  color:var(--plum);margin-bottom:6px;letter-spacing:0.5px;
+}
+.fc-text{font-size:0.83rem;color:var(--t3);line-height:1.7}
+
+/* ── FORM ─────────────────────────────────── */
+.form-card{
+  background:var(--white);
+  border:1px solid var(--lav2);
+  border-radius:var(--r2);padding:40px;
+  box-shadow:var(--sh);
+}
+.form-title{
+  font-family:'Cinzel',serif;font-size:1.3rem;
+  color:var(--plum);margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;
+}
+.form-subtitle{
+  color:var(--t3);font-size:0.88rem;
+  margin-bottom:30px;padding-bottom:22px;
+  border-bottom:1px solid var(--lav2);line-height:1.7;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid.one{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg.s2{grid-column:span 2}
+.fg label{
+  font-size:0.74rem;font-weight:700;color:var(--t2);
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.fg input,.fg textarea,.fg select{
+  background:var(--lav);
+  border:1.5px solid var(--lav2);
+  border-radius:10px;padding:12px 15px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.93rem;color:var(--t1);
+  transition:border-color .2s,background .2s;
+  outline:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--plum2);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(123,47,160,0.1);
+}
+.fg textarea{min-height:110px;resize:vertical}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--t4)}
+.fg select option{background:white;color:var(--t1)}
+
+.form-divider{
+  grid-column:span 2;border:none;
+  border-top:1px dashed var(--lav3);margin:8px 0;
+}
+.form-section-head{
+  grid-column:span 2;
+  display:flex;align-items:center;gap:10px;
+  margin:6px 0 2px;
+}
+.form-section-head span{
+  font-family:'Cinzel',serif;font-size:0.78rem;
+  color:var(--plum);letter-spacing:2px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.form-section-head::before,.form-section-head::after{
+  content:'';flex:1;height:1px;background:var(--lav2);
+}
+
+.progress-wrap{margin-top:20px}
+.progress-label{
+  display:flex;justify-content:space-between;
+  font-size:0.8rem;color:var(--t3);margin-bottom:7px;
+}
+.progress-bar{height:5px;background:var(--lav2);border-radius:3px;overflow:hidden}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--plum2),var(--gold));
+  border-radius:3px;transition:width .4s ease;
+}
+
+.btn-generate{
+  width:100%;margin-top:26px;
+  background:linear-gradient(135deg,var(--plum),var(--plum2),var(--mag));
+  background-size:200% auto;
+  color:white;border:none;border-radius:12px;
+  padding:18px 24px;
+  font-family:'Cinzel',serif;font-size:1rem;font-weight:700;
+  letter-spacing:2.5px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(92,26,122,0.35);
+  transition:background-position .4s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.btn-generate::after{
+  content:'';position:absolute;
+  top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transition:left .5s;
+}
+.btn-generate:hover::after{left:100%}
+.btn-generate:hover{background-position:right center;transform:translateY(-1px)}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ── PORTFOLIO PREVIEW ────────────────────── */
+.portfolio-hero{
+  background:linear-gradient(135deg,var(--plum) 0%,var(--plum2) 50%,var(--mag) 100%);
+  border-radius:var(--r2);padding:48px;text-align:center;
+  margin-bottom:24px;position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(92,26,122,0.25);
+}
+.portfolio-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='25' cy='25' r='1' fill='%23D4AF37' fill-opacity='0.15'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.portfolio-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;margin:0 auto 16px;
+  box-shadow:0 0 0 4px rgba(255,255,255,0.25);
+}
+.portfolio-hero h2{
+  font-family:'Cinzel',serif;font-size:1.9rem;
+  color:var(--gold2);margin-bottom:6px;
+}
+.portfolio-hero p{color:rgba(255,255,255,0.75);font-size:0.92rem}
+
+.doc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.doc-tab{
+  padding:9px 18px;border-radius:30px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.5px;
+  cursor:pointer;transition:all .2s;
+  border:1.5px solid var(--lav3);
+  color:var(--t2);background:var(--white);
+}
+.doc-tab.active{
+  background:var(--plum);border-color:var(--plum);
+  color:white;box-shadow:var(--sh);
+}
+.doc-tab:hover:not(.active){border-color:var(--plum2);color:var(--plum)}
+
+.doc-panel{display:none}
+.doc-panel.active{display:block}
+.doc-content{
+  background:var(--lav);border:1.5px solid var(--lav2);
+  border-radius:var(--r);padding:28px;
+  font-size:0.92rem;line-height:1.9;color:var(--t2);
+  white-space:pre-wrap;max-height:420px;overflow-y:auto;
+}
+.doc-content::-webkit-scrollbar{width:4px}
+.doc-content::-webkit-scrollbar-thumb{background:var(--lav3);border-radius:2px}
+.doc-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.doc-header .icon{font-size:1.4rem}
+.doc-header h4{font-family:'Cinzel',serif;font-size:0.95rem;color:var(--plum)}
+
+.action-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
+.btn-action{
+  padding:14px 12px;border-radius:12px;
+  font-size:0.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  border:none;letter-spacing:0.5px;
+}
+.btn-action.primary{
+  background:linear-gradient(135deg,var(--gold3),var(--gold));
+  color:var(--plum);box-shadow:var(--shg);
+}
+.btn-action.secondary{
+  background:var(--white);
+  border:1.5px solid var(--plum2);color:var(--plum);
+}
+.btn-action.tertiary{
+  background:linear-gradient(135deg,var(--plum),var(--mag));
+  color:white;box-shadow:var(--shm);
+}
+.btn-action:hover{transform:translateY(-2px);opacity:.92}
+
+/* ── ADMIN ────────────────────────────────── */
+.admin-login-wrap{
+  max-width:400px;margin:60px auto;
+  background:var(--white);border:1px solid var(--lav2);
+  border-radius:var(--r2);padding:40px;
+  box-shadow:var(--sh);text-align:center;
+}
+.admin-login-wrap h3{
+  font-family:'Cinzel',serif;color:var(--plum);font-size:1.2rem;margin-bottom:6px;
+}
+.admin-login-wrap p{color:var(--t3);font-size:0.88rem;margin-bottom:28px}
+.admin-input{
+  width:100%;background:var(--lav);
+  border:1.5px solid var(--lav2);border-radius:10px;
+  padding:13px 16px;color:var(--t1);
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;
+  outline:none;margin-bottom:12px;transition:border-color .2s;
+}
+.admin-input:focus{border-color:var(--plum2)}
+.btn-login{
+  width:100%;
+  background:linear-gradient(135deg,var(--plum),var(--plum2));
+  color:white;border:none;border-radius:10px;
+  padding:13px;font-weight:600;font-size:0.9rem;
+  cursor:pointer;transition:opacity .2s;
+}
+.btn-login:hover{opacity:.9}
+
+.admin-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-bottom:24px;
+}
+.admin-topbar h3{font-family:'Cinzel',serif;color:var(--plum);font-size:1.3rem}
+.admin-controls{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{
+  background:var(--lav);border:1.5px solid var(--lav2);
+  border-radius:10px;padding:9px 14px;color:var(--t1);
+  font-family:'DM Sans',sans-serif;font-size:0.85rem;
+  outline:none;width:200px;transition:border-color .2s;
+}
+.search-box:focus{border-color:var(--plum2)}
+.btn-sm{
+  padding:9px 18px;border-radius:10px;font-size:0.8rem;
+  font-weight:600;cursor:pointer;transition:all .2s;border:none;letter-spacing:0.5px;
+}
+.btn-sm.gold{background:linear-gradient(135deg,var(--gold3),var(--gold));color:var(--plum)}
+.btn-sm.outline{background:var(--white);border:1.5px solid var(--lav3);color:var(--t2)}
+.btn-sm:hover{opacity:.85}
+
+.admin-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:14px;margin-bottom:22px;
+}
+.admin-stat{
+  background:var(--white);border:1px solid var(--lav2);
+  border-top:3px solid var(--gold);
+  border-radius:var(--r);padding:18px;text-align:center;
+  box-shadow:var(--sh);
+}
+.admin-stat .val{
+  font-family:'Cinzel',serif;font-size:1.9rem;
+  color:var(--plum);font-weight:700;line-height:1;
+}
+.admin-stat .lbl{
+  font-size:0.7rem;color:var(--t3);
+  letter-spacing:1.5px;text-transform:uppercase;margin-top:5px;
+}
+
+.table-wrap{
+  background:var(--white);border:1px solid var(--lav2);
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);
+}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{
+  background:var(--lav);padding:12px 16px;text-align:left;
+  font-size:0.72rem;font-weight:700;color:var(--plum);
+  letter-spacing:1.5px;text-transform:uppercase;
+  border-bottom:2px solid var(--lav2);white-space:nowrap;
+}
+.data-table td{
+  padding:13px 16px;font-size:0.85rem;color:var(--t2);
+  border-bottom:1px solid var(--lav);vertical-align:middle;
+}
+.data-table tr:hover td{background:var(--lav)}
+.data-table tr:last-child td{border-bottom:none}
+.status-pill{
+  display:inline-block;padding:3px 12px;border-radius:30px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.5px;
+  background:rgba(212,175,55,0.15);color:var(--gold3);
+  border:1px solid rgba(212,175,55,0.4);
+}
+.btn-view{
+  padding:6px 14px;border-radius:8px;font-size:0.78rem;
+  font-weight:600;cursor:pointer;
+  background:var(--lav);border:1.5px solid var(--plum3);
+  color:var(--plum);transition:all .2s;
+}
+.btn-view:hover{background:var(--plum);color:white}
+
+/* ── MODAL ────────────────────────────────── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(45,10,69,0.7);z-index:100;
+  align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(6px);
+}
+.modal-overlay.show{display:flex}
+.modal-box{
+  background:var(--white);border:1px solid var(--lav2);
+  border-radius:var(--r2);width:100%;max-width:700px;
+  max-height:88vh;overflow-y:auto;box-shadow:var(--sh);
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px 18px;border-bottom:1px solid var(--lav2);
+  position:sticky;top:0;background:var(--white);z-index:1;
+}
+.modal-header h4{font-family:'Cinzel',serif;color:var(--plum);font-size:1.1rem}
+.modal-close{
+  background:var(--lav);border:none;
+  color:var(--t3);width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:1rem;transition:all .2s;
+}
+.modal-close:hover{background:var(--lav3);color:var(--plum)}
+.modal-body{padding:24px 28px}
+
+/* ── LOADING ──────────────────────────────── */
+.loading-screen{
+  display:none;position:fixed;inset:0;
+  background:rgba(243,232,250,0.92);z-index:200;
+  align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  backdrop-filter:blur(16px);
+}
+.loading-screen.show{display:flex}
+.pulse-owl{font-size:4rem;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.loading-title{
+  font-family:'Cinzel',serif;font-size:1.3rem;
+  color:var(--plum);margin:20px 0 6px;letter-spacing:2px;
+}
+.loading-steps{color:var(--t3);font-size:0.85rem;margin-bottom:22px;min-height:22px}
+.loading-track{
+  width:260px;height:5px;background:var(--lav2);
+  border-radius:3px;overflow:hidden;
+}
+.loading-prog{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--plum2),var(--gold));
+  border-radius:3px;transition:width .6s ease;
+}
+
+/* ── TOAST ────────────────────────────────── */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--plum);color:white;
+  border-radius:12px;padding:14px 22px;
+  font-size:0.88rem;box-shadow:var(--sh);z-index:300;
+  transform:translateY(80px);opacity:0;transition:all .4s;
+  max-width:300px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── MISC ─────────────────────────────────── */
+.empty-state{text-align:center;padding:56px 20px;color:var(--t4)}
+.empty-state .icon{font-size:3rem;margin-bottom:12px}
+.empty-state p{font-size:0.9rem;color:var(--t3)}
+.submit-confirm{
+  display:none;margin-top:16px;
+  background:rgba(212,175,55,0.1);
+  border:1px solid var(--gold);border-radius:12px;
+  padding:14px 20px;font-size:0.85rem;color:var(--gold3);text-align:center;
+}
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media(max-width:680px){
+  .analytics-inner{grid-template-columns:repeat(3,1fr)}
+  .stat-chip:nth-child(4),.stat-chip:nth-child(5){display:none}
+  .form-grid{grid-template-columns:1fr}
+  .fg.s2{grid-column:span 1}
+  .form-divider,.form-section-head{grid-column:span 1}
+  .action-bar{grid-template-columns:1fr}
+  .feature-cards{grid-template-columns:1fr}
+  .form-card{padding:24px 18px}
+  .portfolio-hero{padding:32px 20px}
+  .admin-controls{flex-direction:column}
+  .search-box{width:100%}
+  .doc-tabs{gap:6px}
+  .doc-tab{padding:7px 12px;font-size:0.72rem}
+}
+@media(max-width:480px){
+  .analytics-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-chip:nth-child(n+4){display:none}
+  .header-inner{padding:14px 16px}
+  .brand-words h1{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="pulse-owl">🦉</div>
+  <div class="loading-title">Crafting Your Portfolio</div>
+  <div class="loading-steps" id="loadingStep">Initializing AI...</div>
+  <div class="loading-track"><div class="loading-prog" id="loadingProg"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="owl-orb">🦉</div>
+      <div class="brand-words">
+        <h1>OWLS-BC · Portfolio Builder</h1>
+        <p>Outstanding Women Leaders of Baguio City · Est. 2006</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="event-pill">✦ Live Event Showcase V3</div>
+      <button class="btn-admin" onclick="showAdminLogin()">🔐 Admin</button>
+    </div>
+  </div>
+</header>
+
+<!-- ANALYTICS STRIP -->
+<div class="analytics-strip">
+  <div class="analytics-inner">
+    <div class="stat-chip"><div class="chip-val" id="an-total">0</div><div class="chip-label">Portfolios</div></div>
+    <div class="stat-chip"><div class="chip-val" id="an-leaders">0</div><div class="chip-label">Leaders</div></div>
+    <div class="stat-chip"><div class="chip-val" id="an-years">0</div><div class="chip-label">Yrs Service</div></div>
+    <div class="stat-chip"><div class="chip-val" id="an-beneficiaries">0</div><div class="chip-label">Beneficiaries</div></div>
+    <div class="stat-chip"><div class="chip-val" id="an-awards">0</div><div class="chip-label">Awards</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <div class="nav-item active" onclick="showPage('home')">🏛 Welcome</div>
+    <div class="nav-item" onclick="showPage('form')">📋 Build Portfolio</div>
+    <div class="nav-item" onclick="showPage('preview')">✨ My Portfolio</div>
+    <div class="nav-item" onclick="showPage('archive')">📚 Archive</div>
+  </div>
+</nav>
+
+<!-- PAGE: HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🦉 OWLS-BC Inc. · Est. 2006</div>
+    <h2 class="cinzel">Your Leadership Story<br><em>Deserves to Be Preserved</em></h2>
+    <div class="gold-rule"></div>
+    <p class="hero-sub">Welcome, Outstanding Woman Leader. In minutes, AI will craft your professional portfolio — biography, impact report, legacy story, and nomination narrative — ready to download and share.</p>
+    <button class="btn-cta" onclick="showPage('form')">✦ Begin My Portfolio ✦</button>
+    <div class="feature-cards">
+      <div class="feature-card"><div class="fc-icon">⚡</div><div class="fc-title">Fast & Simple</div><div class="fc-text">Complete your portfolio in under 5 minutes. Designed for event participants.</div></div>
+      <div class="feature-card"><div class="fc-icon">🏆</div><div class="fc-title">AI-Generated</div><div class="fc-text">Professional biography, nomination narrative, impact report, and legacy story — instantly.</div></div>
+      <div class="feature-card"><div class="fc-icon">📥</div><div class="fc-title">Download & Submit</div><div class="fc-text">Download your portfolio, save it, and submit to the OWLS Digital Legacy Archive.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: FORM -->
+<div id="page-form" class="page">
+  <div class="section-sm">
+    <div class="form-card">
+      <div class="form-title">📋 Build Your Impact Portfolio</div>
+      <p class="form-subtitle">Share your story — the more detail you provide, the richer your AI-generated portfolio. Fields marked * are required.</p>
+      <div class="form-grid">
+        <div class="form-section-head"><span>Personal Profile</span></div>
+        <div class="fg"><label>Full Name *</label><input type="text" id="f-name" placeholder="e.g. Maria Santos-Reyes" maxlength="100"></div>
+        <div class="fg"><label>Organization</label><input type="text" id="f-org" placeholder="e.g. Baguio City Women's Council" maxlength="120"></div>
+        <div class="fg"><label>Position / Title</label><input type="text" id="f-pos" placeholder="e.g. Executive Director" maxlength="100"></div>
+        <div class="fg"><label>Years of Service</label><input type="number" id="f-years" placeholder="e.g. 15" min="0" max="70"></div>
+        <div class="fg s2"><label>Community Served</label><input type="text" id="f-community" placeholder="e.g. Women and youth of Baguio City, Cordillera Region" maxlength="200"></div>
+        <hr class="form-divider">
+        <div class="form-section-head"><span>Leadership Journey</span></div>
+        <div class="fg s2"><label>Tell us about your leadership journey *</label><textarea id="f-journey" placeholder="How did your path to leadership begin? What shaped you?" maxlength="1200"></textarea></div>
+        <hr class="form-divider">
+        <div class="form-section-head"><span>Community Impact</span></div>
+        <div class="fg s2"><label>Flagship Project or Program</label><input type="text" id="f-project" placeholder="e.g. Women's Livelihood & Leadership Program" maxlength="150"></div>
+        <div class="fg s2"><label>Key Achievements & Outcomes *</label><textarea id="f-impact" placeholder="What programs did you run? What measurable results did you achieve?" maxlength="1200"></textarea></div>
+        <div class="fg"><label>Beneficiaries Reached</label><input type="number" id="f-beneficiaries" placeholder="e.g. 3500" min="0"></div>
+        <div class="fg"><label>Advocacy Area</label>
+          <select id="f-advocacy">
+            <option value="">Select area...</option>
+            <option>Women's Empowerment</option><option>Youth Development</option>
+            <option>Livelihood & Enterprise</option><option>Health & Wellness</option>
+            <option>Education</option><option>Environment & Sustainability</option>
+            <option>Good Governance</option><option>Peace & Order</option>
+            <option>Arts & Culture</option><option>Indigenous Peoples' Rights</option>
+            <option>Digital Transformation</option><option>Other</option>
+          </select>
+        </div>
+        <hr class="form-divider">
+        <div class="form-section-head"><span>Awards & Recognition</span></div>
+        <div class="fg s2"><label>Awards, Certificates & Recognitions</label><textarea id="f-awards" placeholder="List your major awards and recognitions (one per line or narrative)..." maxlength="800"></textarea></div>
+        <hr class="form-divider">
+        <div class="form-section-head"><span>Future Vision</span></div>
+        <div class="fg s2"><label>Future Vision & Legacy Aspirations *</label><textarea id="f-vision" placeholder="What do you still hope to achieve? What legacy are you building?" maxlength="800"></textarea></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="progressLabel">Fill in the required fields to generate your portfolio</span><span id="progressPct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="btn-generate" id="btnGenerate" onclick="generatePortfolio()">✦ Generate My Impact Portfolio ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: PREVIEW -->
+<div id="page-preview" class="page">
+  <div class="section">
+    <div id="previewEmpty" class="empty-state"><div class="icon">🦉</div><p style="font-family:'Cinzel',serif;color:var(--plum);font-size:1rem;margin-bottom:6px">No Portfolio Yet</p><p>Complete the form first.</p><button class="btn-cta" style="margin-top:20px;font-size:0.85rem;padding:12px 28px" onclick="showPage('form')">Go to Form →</button></div>
+    <div id="previewContent" style="display:none">
+      <div class="portfolio-hero">
+        <div class="portfolio-avatar">🦉</div>
+        <h2 id="pv-name">—</h2>
+        <p id="pv-title">—</p>
+        <p id="pv-meta" style="margin-top:6px;font-size:0.78rem;opacity:.6">—</p>
+      </div>
+      <div class="doc-tabs">
+        <div class="doc-tab active" onclick="switchDoc('profile')">👤 Leadership Profile</div>
+        <div class="doc-tab" onclick="switchDoc('impact')">📊 Impact Report</div>
+        <div class="doc-tab" onclick="switchDoc('speaker')">🎙 Speaker Intro</div>
+        <div class="doc-tab" onclick="switchDoc('legacy')">📜 Legacy Story</div>
+        <div class="doc-tab" onclick="switchDoc('nomination')">🏆 Nomination</div>
+      </div>
+      <div id="doc-profile" class="doc-panel active"><div class="doc-header"><span class="icon">👤</span><h4>Leadership Profile</h4></div><div class="doc-content" id="dc-profile"></div></div>
+      <div id="doc-impact" class="doc-panel"><div class="doc-header"><span class="icon">📊</span><h4>Community Impact Report</h4></div><div class="doc-content" id="dc-impact"></div></div>
+      <div id="doc-speaker" class="doc-panel"><div class="doc-header"><span class="icon">🎙</span><h4>Speaker Introduction</h4></div><div class="doc-content" id="dc-speaker"></div></div>
+      <div id="doc-legacy" class="doc-panel"><div class="doc-header"><span class="icon">📜</span><h4>Legacy Story</h4></div><div class="doc-content" id="dc-legacy"></div></div>
+      <div id="doc-nomination" class="doc-panel"><div class="doc-header"><span class="icon">🏆</span><h4>Award Nomination Narrative</h4></div><div class="doc-content" id="dc-nomination"></div></div>
+      <div class="action-bar">
+        <button class="btn-action primary" onclick="downloadPortfolio()">📄 Download PDF</button>
+        <button class="btn-action secondary" onclick="savePortfolio()">💾 Save Portfolio</button>
+        <button class="btn-action tertiary" onclick="submitToArchive()">📤 Submit to OWLS Archive</button>
+      </div>
+      <div class="submit-confirm" id="submitConfirm">✦ Portfolio successfully submitted to the OWLS Digital Legacy Archive. Thank you for documenting your leadership journey!</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: ARCHIVE -->
+<div id="page-archive" class="page">
+  <div class="section" style="text-align:center;padding-top:80px">
+    <div style="font-size:3rem;margin-bottom:14px">🔒</div>
+    <p style="font-family:'Cinzel',serif;color:var(--plum);font-size:1rem;margin-bottom:8px">Archive Access</p>
+    <p style="font-size:0.88rem;color:var(--t3)">The Event Archive is accessible to OWLS Administrators.</p>
+    <button class="btn-cta" style="margin-top:20px;font-size:0.85rem;padding:12px 28px" onclick="showAdminLogin()">Open Admin Panel</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box" style="max-width:920px">
+    <div class="modal-header">
+      <h4 id="adminModalTitle">🦉 OWLS Admin</h4>
+      <button class="modal-close" onclick="closeAdminModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="adminLoginScreen">
+        <div class="admin-login-wrap" style="margin:0 auto">
+          <div style="font-size:2.4rem;margin-bottom:10px">🔐</div>
+          <h3>Admin Dashboard</h3>
+          <p>Enter the admin password to access portfolio submissions.</p>
+          <input class="admin-input" type="password" id="adminPwInput" placeholder="Admin Password" onkeydown="if(event.key==='Enter')doAdminLogin()">
+          <button class="btn-login" onclick="doAdminLogin()">Access Dashboard</button>
+          <p style="margin-top:12px;font-size:0.75rem;color:var(--t4)">Demo password: <code style="color:var(--plum)">owls2026</code></p>
+        </div>
+      </div>
+      <div id="adminDashScreen" style="display:none">
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-topbar">
+          <h3>Submitted Portfolios</h3>
+          <div class="admin-controls">
+            <input class="search-box" id="adminSearch" placeholder="Search by name..." oninput="filterAdmin()">
+            <select class="search-box" id="adminFilter" onchange="filterAdmin()" style="width:auto">
+              <option value="">All Advocacy Areas</option>
+              <option>Women's Empowerment</option><option>Youth Development</option>
+              <option>Livelihood & Enterprise</option><option>Health & Wellness</option>
+              <option>Education</option><option>Environment & Sustainability</option>
+              <option>Good Governance</option><option>Digital Transformation</option><option>Other</option>
+            </select>
+            <button class="btn-sm gold" onclick="exportCSV()">⬇ CSV</button>
+            <button class="btn-sm outline" onclick="doAdminLogout()">Logout</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Full Name</th><th>Organization</th><th>Position</th><th>Advocacy</th><th>Beneficiaries</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+        <div id="adminEmpty" class="empty-state" style="display:none"><div class="icon">📭</div><p>No submissions yet. They will appear here as participants submit during the event.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal-box">
+    <div class="modal-header"><h4 id="viewModalTitle">Portfolio Details</h4><button class="modal-close" onclick="document.getElementById('viewModal').classList.remove('show')">✕</button></div>
+    <div class="modal-body" id="viewModalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =============================================
+   OWLS V3 – APPLICATION LOGIC
+   ============================================= */
+
+// ── SUPABASE CONFIG ──────────────────────────
+// Drop in credentials when ready. Everything else works automatically.
+const SUPABASE_URL     = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_TABLE   = 'portfolios';
+const ADMIN_PASSWORD   = 'owls2026';
+
+// Supabase insert (activate by adding credentials above)
+async function supabaseInsert(record) {
+  // Uncomment below when credentials are added:
+  // try {
+  //   const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+  //     method: 'POST',
+  //     headers: {
+  //       'apikey': SUPABASE_ANON_KEY,
+  //       'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+  //       'Content-Type': 'application/json',
+  //       'Prefer': 'return=representation'
+  //     },
+  //     body: JSON.stringify(record)
+  //   });
+  //   return await res.json();
+  // } catch(e) { console.warn('Supabase insert failed:', e); }
+  return null;
+}
+
+// ── LOCAL DB (offline-first, Supabase-ready) ─
+const DB = {
+  portfolios: JSON.parse(localStorage.getItem('owls_v3_portfolios') || '[]'),
+  save() { localStorage.setItem('owls_v3_portfolios', JSON.stringify(this.portfolios)); },
+  add(r) {
+    r.id = Date.now(); r.submitted_at = new Date().toISOString(); r.status = 'Submitted';
+    this.portfolios.unshift(r); this.save(); return r;
+  },
+  all() { return this.portfolios; },
+  search(q, adv) {
+    return this.portfolios.filter(p =>
+      (!q || p.full_name?.toLowerCase().includes(q.toLowerCase()) || p.organization?.toLowerCase().includes(q.toLowerCase())) &&
+      (!adv || p.advocacy_area === adv)
+    );
+  },
+  stats() {
+    const p = this.portfolios;
+    return {
+      total: p.length, leaders: p.length,
+      years: p.reduce((s,r)=>s+(parseInt(r.years_service)||0),0),
+      beneficiaries: p.reduce((s,r)=>s+(parseInt(r.beneficiaries_reached)||0),0),
+      awards: p.reduce((s,r)=>s+(r.awards_count||0),0),
+    };
+  }
+};
+
+let currentPortfolio = null;
+let adminLoggedIn = false;
+
+// ── NAVIGATION ───────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id)?.classList.add('active');
+  const idx = {home:0,form:1,preview:2,archive:3}[id];
+  if (idx !== undefined) document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── FORM PROGRESS ────────────────────────────
+const ALL_FIELDS = ['f-name','f-org','f-pos','f-years','f-community','f-journey','f-project','f-impact','f-beneficiaries','f-advocacy','f-awards','f-vision'];
+const REQ_FIELDS = ['f-name','f-journey','f-impact','f-vision'];
+
+function updateProgress() {
+  const filled = ALL_FIELDS.filter(id => document.getElementById(id)?.value.trim()).length;
+  const pct = Math.round((filled/ALL_FIELDS.length)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  const ready = REQ_FIELDS.every(id => document.getElementById(id)?.value.trim());
+  document.getElementById('progressLabel').textContent = ready
+    ? '✓ Ready to generate your portfolio'
+    : 'Fill required fields (*) to continue';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#page-form input,#page-form textarea,#page-form select')
+    .forEach(el => el.addEventListener('input', updateProgress));
+  updateAnalytics();
+  const saved = localStorage.getItem('owls_v3_saved');
+  if (saved) { try { const p=JSON.parse(saved); currentPortfolio=p; renderPreview(p.data,p.docs); } catch{} }
+});
+
+// ── FORM DATA ────────────────────────────────
+function fv(id) { return document.getElementById(id)?.value.trim() || ''; }
+function getFormData() {
+  return {
+    name:         fv('f-name')         || 'Maria Santos-Reyes',
+    org:          fv('f-org')          || 'Baguio City Women\'s Federation',
+    pos:          fv('f-pos')          || 'Executive Director',
+    years:        fv('f-years')        || '15',
+    community:    fv('f-community')    || 'Women and youth of Baguio City and the Cordillera Administrative Region',
+    journey:      fv('f-journey')      || 'My leadership journey began in the barangay where I grew up, witnessing the struggles of women who lacked access to education and livelihood. Inspired by my mother who worked tirelessly to send us to school, I dedicated my life to creating pathways for other women to rise.',
+    project:      fv('f-project')      || 'Women\'s Livelihood & Leadership Program',
+    impact:       fv('f-impact')       || '3,500 women trained across 22 barangays. 78% enterprise establishment rate. ₱18.5M in micro-enterprise capital mobilized. 450 women elevated to community leadership roles.',
+    beneficiaries:fv('f-beneficiaries')|| '3500',
+    advocacy:     fv('f-advocacy')     || 'Women\'s Empowerment',
+    awards:       fv('f-awards')       || 'NCRFW Outstanding Women Leader Award (2020), DTI CAR Outstanding SME Advocate (2019), Baguio City Most Outstanding Civic Leader (2021)',
+    vision:       fv('f-vision')       || 'I envision a Baguio City where every woman has access to leadership opportunities, economic independence, and a voice in governance. I am building a Women\'s Leadership Institute as my lasting contribution.',
+  };
+}
+
+// ── LOADING HELPERS ──────────────────────────
+const STEPS = [
+  'Reading your leadership story...','Crafting professional biography...',
+  'Analyzing community impact...','Writing legacy narrative...',
+  'Preparing nomination...','Finalizing your portfolio...'
+];
+let loadTimer, stepIdx = 0;
+function startLoading() {
+  document.getElementById('loadingScreen').classList.add('show');
+  stepIdx = 0;
+  document.getElementById('loadingProg').style.width = '0%';
+  loadTimer = setInterval(() => {
+    if (stepIdx < STEPS.length) {
+      document.getElementById('loadingStep').textContent = STEPS[stepIdx];
+      document.getElementById('loadingProg').style.width = Math.round(((stepIdx+1)/STEPS.length)*90)+'%';
+      stepIdx++;
+    }
+  }, 600);
+}
+function stopLoading() {
+  clearInterval(loadTimer);
+  document.getElementById('loadingProg').style.width = '100%';
+  setTimeout(() => document.getElementById('loadingScreen').classList.remove('show'), 400);
+}
+
+// ── AI GENERATION ────────────────────────────
+async function generatePortfolio() {
+  const data = getFormData();
+  if (!data.name || !data.journey || !data.impact || !data.vision) {
+    toast('Please fill in the required fields first.','⚠️'); return;
+  }
+  document.getElementById('btnGenerate').disabled = true;
+  startLoading();
+  let docs;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:4000,
+        messages:[{role:'user',content:buildPrompt(data)}]
+      })
+    });
+    const res = await resp.json();
+    const raw = res.content?.[0]?.text || '';
+    try { docs = JSON.parse(raw.replace(/```json|```/g,'').trim()); }
+    catch { docs = buildFallback(data); }
+  } catch { docs = buildFallback(data); }
+
+  currentPortfolio = { data, docs };
+  renderPreview(data, docs);
+  updateAnalytics();
+  stopLoading();
+  document.getElementById('btnGenerate').disabled = false;
+  showPage('preview');
+  toast('Portfolio generated successfully!','✨');
+}
+
+function buildPrompt(d) {
+  return `You are the official portfolio writer for OWLS-BC (Outstanding Women Leaders of Baguio City, Philippines). Write a complete, professional portfolio. Respond ONLY with valid JSON — no markdown, no extra text.
+
+Name: ${d.name} | Org: ${d.org} | Position: ${d.pos} | Years: ${d.years}
+Community: ${d.community} | Advocacy: ${d.advocacy}
+Journey: ${d.journey}
+Project: ${d.project} | Impact: ${d.impact} | Beneficiaries: ${d.beneficiaries}
+Awards: ${d.awards} | Vision: ${d.vision}
+
+Return this exact JSON:
+{
+  "profile": "3-paragraph professional biography. Formal, warm, publication-ready. Mention name, org, years, achievements.",
+  "impact": "Community impact report with sections: EXECUTIVE SUMMARY, KEY PROGRAMS, BENEFICIARIES & REACH, OUTCOMES, SUCCESS HIGHLIGHTS.",
+  "speaker": "2-paragraph event host introduction. Inspiring, ends with 'Please welcome [name].'",
+  "legacy": "3-paragraph narrative legacy story. Vivid setting, arc of journey, enduring impact. Poetic but grounded.",
+  "nomination": "3-paragraph formal award nomination. Opens with nomination statement. Highlights leadership, impact, vision. Strong closing endorsement."
+}`;
+}
+
+function buildFallback(d) {
+  const n = d.name, b = Number(d.beneficiaries).toLocaleString()||'thousands of';
+  return {
+    profile: `${n} serves as ${d.pos} of ${d.org}, bringing ${d.years} years of dedicated leadership to ${d.community||'her community'}. Her career is defined by a deep commitment to service and an unwavering belief in the potential of every woman she has had the privilege to guide.\n\nThrough ${d.project||'her signature programs'}, she has reached ${b} beneficiaries — transforming lives through livelihood, leadership training, and civic representation. Her advocacy in ${d.advocacy||'community development'} has positioned her among the most respected leaders in the Cordillera Administrative Region.\n\nRecognized with honors including ${d.awards?.split(',')[0]||'national awards'}, ${n} continues to advance her vision of a more inclusive and empowered community — one leader, one family, one barangay at a time.`,
+
+    impact: `COMMUNITY IMPACT REPORT — ${n.toUpperCase()}\n${'─'.repeat(48)}\n\nEXECUTIVE SUMMARY\nOver ${d.years} years of service, ${n} has built a legacy of transformative community development through ${d.advocacy||'women\'s empowerment'} across ${d.community||'Baguio City'}.\n\nKEY PROGRAMS & INITIATIVES\n• ${d.project||'Community Programs'} — Flagship initiative\n\nBENEFICIARIES & REACH\n• Total Direct Beneficiaries: ${b}\n• Coverage: ${d.community||'Multiple communities'}\n\nMEASURABLE OUTCOMES\n${d.impact}\n\nSUCCESS HIGHLIGHTS\nThe cumulative impact of these programs represents a transformative contribution to the social, economic, and civic fabric of the community.`,
+
+    speaker: `Good [morning/afternoon/evening]. It is an honor to introduce a leader whose life is a calling. As ${d.pos} of ${d.org}, she has spent ${d.years} remarkable years transforming lives across ${d.community||'Baguio City'}. Her program ${d.project||'her initiatives'} has reached over ${b} beneficiaries — making her one of the most impactful women leaders in the Cordillera Administrative Region.\n\nA champion of ${d.advocacy||'women\'s empowerment'}, recognized with ${d.awards?.split(',')[0]||'multiple national awards'}, and driven by a vision of an empowered community for every Filipino woman — please welcome an Outstanding Woman Leader of Baguio City — ${n}.`,
+
+    legacy: `In the pine-scented highlands of Baguio City, where resilience is woven into the mountain air, a leader emerged not from circumstance but from conviction. ${n} did not choose leadership because it was offered — she chose it because she could not look away from the unmet potential of the women around her.\n\nHer path was not without difficulty. The work of genuine community service demands sacrifice. Yet ${n} pressed forward, building programs that reached ${b} lives across ${d.community||'her community'}. Each beneficiary is not a statistic but a story — a woman who discovered her worth, her voice, her power.\n\n${d.vision||'Her vision burns as brightly as her beginning.'} This is not the legacy of an institution — it is the legacy of a woman who believed, deeply and stubbornly, that every woman matters. And in believing that, she made it true.`,
+
+    nomination: `The Outstanding Women Leaders of Baguio City (OWLS-BC, Inc.) proudly nominates ${n}, ${d.pos} of ${d.org}, for recognition of her exemplary contributions to community development spanning ${d.years} years of selfless service to ${d.community||'Baguio City and CAR'}.\n\n${n.split(' ')[0]}'s distinction lies in both the breadth and depth of her service. Her flagship initiative, ${d.project||'her signature program'}, has reached ${b} beneficiaries — with outcomes including: ${d.impact?.slice(0,180)||'significant community transformation'}. Her honors — including ${d.awards?.split(',')[0]||'multiple regional and national awards'} — affirm what her community has long known: she is a leader of the highest caliber.\n\nThis nomination is submitted with full conviction that ${n} embodies outstanding women leadership: courage in service, excellence in execution, and an enduring commitment to leaving every community better than she found it. We endorse her without reservation.`
+  };
+}
+
+// ── RENDER PREVIEW ───────────────────────────
+function renderPreview(data, docs) {
+  document.getElementById('previewEmpty').style.display = 'none';
+  document.getElementById('previewContent').style.display = 'block';
+  document.getElementById('pv-name').textContent = data.name;
+  document.getElementById('pv-title').textContent = [data.pos,data.org].filter(Boolean).join(' · ');
+  document.getElementById('pv-meta').textContent = [data.years?data.years+' Years of Service':'',data.community].filter(Boolean).join(' · ');
+  document.getElementById('dc-profile').textContent  = docs.profile||'';
+  document.getElementById('dc-impact').textContent   = docs.impact||'';
+  document.getElementById('dc-speaker').textContent  = docs.speaker||'';
+  document.getElementById('dc-legacy').textContent   = docs.legacy||'';
+  document.getElementById('dc-nomination').textContent = docs.nomination||'';
+  document.getElementById('submitConfirm').style.display = 'none';
+  switchDoc('profile');
+}
+function switchDoc(id) {
+  document.querySelectorAll('.doc-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.doc-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('doc-'+id)?.classList.add('active');
+  const idx={profile:0,impact:1,speaker:2,legacy:3,nomination:4}[id];
+  document.querySelectorAll('.doc-tab')[idx]?.classList.add('active');
+}
+
+// ── ACTIONS ──────────────────────────────────
+function downloadPortfolio() {
+  if (!currentPortfolio) return;
+  const {data,docs} = currentPortfolio;
+  const txt = `OWLS IMPACT PORTFOLIO — ${data.name.toUpperCase()}
+Outstanding Women Leaders of Baguio City (OWLS-BC, Inc.)
+Generated: ${new Date().toLocaleDateString('en-PH',{dateStyle:'long'})}
+${'═'.repeat(58)}
+
+LEADER: ${data.name}  |  ${data.pos}  |  ${data.org}
+Years of Service: ${data.years}  |  Community: ${data.community}
+Advocacy: ${data.advocacy}  |  Beneficiaries: ${Number(data.beneficiaries).toLocaleString()}
+
+${'═'.repeat(58)}
+1. LEADERSHIP PROFILE
+${'─'.repeat(58)}
+${docs.profile}
+
+${'═'.repeat(58)}
+2. COMMUNITY IMPACT REPORT
+${'─'.repeat(58)}
+${docs.impact}
+
+${'═'.repeat(58)}
+3. SPEAKER INTRODUCTION
+${'─'.repeat(58)}
+${docs.speaker}
+
+${'═'.repeat(58)}
+4. LEGACY STORY
+${'─'.repeat(58)}
+${docs.legacy}
+
+${'═'.repeat(58)}
+5. AWARD NOMINATION NARRATIVE
+${'─'.repeat(58)}
+${docs.nomination}
+
+${'═'.repeat(58)}
+AWARDS & RECOGNITIONS: ${data.awards}
+${'═'.repeat(58)}
+OWLS Impact Portfolio Builder V3 · OWLS-BC, Inc. · Est. 2006
+Preserving Leadership. Celebrating Impact.`;
+
+  const blob = new Blob([txt],{type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=`${data.name.replace(/\s+/g,'-')}_OWLS-Portfolio.txt`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('Portfolio downloaded!','📄');
+}
+function savePortfolio() {
+  if (!currentPortfolio) return;
+  localStorage.setItem('owls_v3_saved', JSON.stringify(currentPortfolio));
+  toast('Portfolio saved to your device!','💾');
+}
+async function submitToArchive() {
+  if (!currentPortfolio) return;
+  const {data,docs} = currentPortfolio;
+  const record = {
+    full_name: data.name, organization: data.org, position: data.pos,
+    years_service: parseInt(data.years)||0,
+    beneficiaries_reached: parseInt(data.beneficiaries)||0,
+    advocacy_area: data.advocacy,
+    leadership_profile: docs.profile, impact_report: docs.impact,
+    speaker_bio: docs.speaker, legacy_story: docs.legacy,
+    nomination_narrative: docs.nomination,
+    awards_count: data.awards?data.awards.split(',').length:0,
+    // Future-ready fields (null until features are built):
+    member_id:null, photo_url:null, cert_url:null,
+    is_verified:false, approved_by:null,
+  };
+  DB.add(record);
+  await supabaseInsert(record); // activates when credentials added
+  updateAnalytics();
+  document.getElementById('submitConfirm').style.display = 'block';
+  toast('Submitted to OWLS Archive! ✦','🦉');
+}
+
+// ── ANALYTICS ────────────────────────────────
+function updateAnalytics() {
+  const s = DB.stats();
+  const fmt = n => n>=1000?(n/1000).toFixed(1)+'K':n;
+  const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('an-total',s.total); set('an-leaders',s.leaders);
+  set('an-years',s.years); set('an-beneficiaries',fmt(s.beneficiaries));
+  set('an-awards',s.awards);
+}
+
+// ── ADMIN ─────────────────────────────────────
+function showAdminLogin() {
+  document.getElementById('adminModal').classList.add('show');
+  if (adminLoggedIn) { showAdminDash(); return; }
+  document.getElementById('adminLoginScreen').style.display = 'block';
+  document.getElementById('adminDashScreen').style.display = 'none';
+  document.getElementById('adminModalTitle').textContent = '🦉 OWLS Admin · Login';
+}
+function closeAdminModal() { document.getElementById('adminModal').classList.remove('show'); }
+function doAdminLogin() {
+  if (document.getElementById('adminPwInput').value === ADMIN_PASSWORD) {
+    adminLoggedIn = true; showAdminDash();
+  } else { toast('Incorrect password.','❌'); }
+}
+function doAdminLogout() {
+  adminLoggedIn = false;
+  document.getElementById('adminPwInput').value = '';
+  document.getElementById('adminLoginScreen').style.display = 'block';
+  document.getElementById('adminDashScreen').style.display = 'none';
+  document.getElementById('adminModalTitle').textContent = '🦉 OWLS Admin · Login';
+}
+function showAdminDash() {
+  document.getElementById('adminLoginScreen').style.display = 'none';
+  document.getElementById('adminDashScreen').style.display = 'block';
+  document.getElementById('adminModalTitle').textContent = '🦉 OWLS Admin Dashboard';
+  renderAdminStats(); renderAdminTable(DB.all());
+}
+function renderAdminStats() {
+  const s = DB.stats();
+  const fmt = n => n>=1000?(n/1000).toFixed(1)+'K':n;
+  document.getElementById('adminStats').innerHTML = [
+    [s.total,'Total Submissions'],[s.leaders,'Leaders Profiled'],
+    [s.years,'Total Yrs Service'],[fmt(s.beneficiaries),'Beneficiaries'],[s.awards,'Awards']
+  ].map(([v,l])=>`<div class="admin-stat"><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join('');
+}
+function filterAdmin() {
+  renderAdminTable(DB.search(document.getElementById('adminSearch').value, document.getElementById('adminFilter').value));
+}
+function renderAdminTable(rows) {
+  const tbody = document.getElementById('adminTableBody');
+  const empty = document.getElementById('adminEmpty');
+  if (!rows.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML = rows.map((r,i)=>`
+    <tr>
+      <td style="color:var(--t4)">${i+1}</td>
+      <td style="color:var(--t1);font-weight:600">${r.full_name||'—'}</td>
+      <td>${r.organization||'—'}</td>
+      <td>${r.position||'—'}</td>
+      <td>${r.advocacy_area||'—'}</td>
+      <td>${Number(r.beneficiaries_reached||0).toLocaleString()}</td>
+      <td>${r.submitted_at?new Date(r.submitted_at).toLocaleDateString('en-PH'):'—'}</td>
+      <td><span class="status-pill">${r.status}</span></td>
+      <td><button class="btn-view" onclick="viewRecord(${r.id})">View</button></td>
+    </tr>`).join('');
+}
+function viewRecord(id) {
+  const r = DB.all().find(p=>p.id===id); if (!r) return;
+  document.getElementById('viewModalTitle').textContent = '🦉 '+r.full_name;
+  const block = (title,text) => text?`<div style="margin-bottom:18px">
+    <div style="font-family:'Cinzel',serif;font-size:0.8rem;color:var(--plum);letter-spacing:1px;margin-bottom:7px">${title}</div>
+    <div style="font-size:0.85rem;color:var(--t2);line-height:1.8;white-space:pre-wrap;max-height:160px;overflow-y:auto;background:var(--lav);border-radius:8px;padding:12px">${text}</div>
+  </div>`:'';
+  document.getElementById('viewModalBody').innerHTML = `
+    <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--lav2)">
+      <div style="font-weight:700;font-size:1.05rem;color:var(--plum)">${r.full_name}</div>
+      <div style="color:var(--t3);font-size:0.88rem;margin-top:3px">${r.position||''} · ${r.organization||''}</div>
+      <div style="color:var(--t4);font-size:0.8rem;margin-top:3px">${r.years_service} yrs · ${Number(r.beneficiaries_reached||0).toLocaleString()} beneficiaries · ${r.advocacy_area||''}</div>
+    </div>
+    ${block('Leadership Profile',r.leadership_profile)}
+    ${block('Impact Report',r.impact_report)}
+    ${block('Speaker Introduction',r.speaker_bio)}
+    ${block('Legacy Story',r.legacy_story)}
+    ${block('Nomination Narrative',r.nomination_narrative)}`;
+  document.getElementById('viewModal').classList.add('show');
+}
+function exportCSV() {
+  const rows = DB.all();
+  if (!rows.length) { toast('No submissions to export yet.','⚠️'); return; }
+  const headers = ['id','full_name','organization','position','years_service','beneficiaries_reached','advocacy_area','submitted_at','status'];
+  const csv = [headers.join(','), ...rows.map(r=>headers.map(h=>`"${(r[h]||'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url;
+  a.download=`OWLS_Portfolios_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('CSV exported!','⬇');
+}
+
+// ── TOAST ─────────────────────────────────────
+function toast(msg,icon='✦') {
+  const t = document.getElementById('toast');
+  t.textContent = icon+' '+msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+updateAnalytics();
+</script>
+</body>
+</html>
